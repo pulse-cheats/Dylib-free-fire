@@ -1,0 +1,45 @@
+name: Build FreeFire Dylib
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Compile Dylib
+        run: |
+          # Get iOS SDK path
+          SDK_PATH=$(xcrun --sdk iphoneos --show-sdk-path)
+          
+          # Compile the single unified file
+          clang++ -dynamiclib \
+            -arch arm64 \
+            -isysroot "$SDK_PATH" \
+            -I"$SDK_PATH/System/Library/Frameworks/OpenGL.framework/Headers" \
+            -I"$SDK_PATH/System/Library/Frameworks/QuartzCore.framework/Headers" \
+            -framework Foundation \
+            -framework UIKit \
+            -framework CoreGraphics \
+            -framework QuartzCore \
+            -framework OpenGLES \
+            -o libff_hack.dylib \
+            hack.mm \
+            -dead_strip \
+            -Wl,-install_name,@rpath/libff_hack.dylib
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: freefire_unified_hack
+          path: libff_hack.dylib
+
+
+NoTrack AI — https://notrack.ai/
