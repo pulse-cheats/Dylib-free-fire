@@ -16,10 +16,7 @@ jobs:
 
       - name: Compile Dylib
         run: |
-          # Get iOS SDK path
           SDK_PATH=$(xcrun --sdk iphoneos --show-sdk-path)
-          
-          # Compile the single unified file
           clang++ -dynamiclib \
             -arch arm64 \
             -isysroot "$SDK_PATH" \
@@ -40,6 +37,3 @@ jobs:
         with:
           name: freefire_unified_hack
           path: libff_hack.dylib
-
-
-NoTrack AI — https://notrack.ai/
