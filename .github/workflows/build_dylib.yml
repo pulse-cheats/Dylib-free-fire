@@ -12,7 +12,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Compile Dylib
         run: |
@@ -33,7 +33,7 @@ jobs:
             -Wl,-install_name,@rpath/libff_hack.dylib
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: freefire_unified_hack
           path: libff_hack.dylib
