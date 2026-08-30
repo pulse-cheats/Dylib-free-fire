@@ -1,10 +1,12 @@
 // hack.mm
 // Unified Free Fire Hack: Aimbot, ESP, Tracers, Headshot, Bypass
+// Compiled for iOS (arm64)
 
 #import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>
 #import <OpenGLES/ES2/gl.h>
 #import <dlfcn.h>
+#import <mach-o/dyld.h>
 
 // --- Global State ---
 static bool isAimActive = false;
@@ -13,7 +15,7 @@ static bool tracersEnabled = true;
 static bool headshotEnabled = true;
 static bool bypassActive = true;
 
-// Screen dimensions (approximate, can be read from UI)
+// Screen dimensions (approximate)
 static int screenW = 1080;
 static int screenH = 1920;
 
@@ -141,6 +143,7 @@ static void init_hack() {
         overlay.layer.zPosition = 1000; // On top
         
         // Add to key window
+        // Note: 'windows' is deprecated but still works. Alternatively, use 'keyWindow' if available.
         UIWindow* keyWindow = nil;
         for (UIWindow* window in [[UIApplication sharedApplication] windows]) {
             if (window.isKeyWindow) {
@@ -173,6 +176,3 @@ void glDrawElements_hook(GLenum mode, GLsizei count, GLenum type, const void* in
     // Call original
     // glDrawElements(mode, count, type, indices);
 }
-
-
-NoTrack AI — https://notrack.ai/
